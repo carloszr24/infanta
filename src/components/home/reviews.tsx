@@ -55,14 +55,9 @@ export function Reviews() {
         ))}
       </ContinuousCarousel>
 
-      <div className="mt-5 space-y-2 text-center">
-        {reviews.allReviewsUrl && (
-          <p><a href={reviews.allReviewsUrl} target="_blank" rel="noopener" className="underline">{t.reviews.all}</a></p>
-        )}
-        {reviews.checkedOn && (
-          <p className="text-xs text-muted-foreground">{t.reviews.source} {new Date(reviews.checkedOn).toLocaleDateString('es-ES')}</p>
-        )}
-      </div>
+      {reviews.allReviewsUrl && (
+        <p className="mt-5 text-center"><a href={reviews.allReviewsUrl} target="_blank" rel="noopener" className="underline">{t.reviews.all}</a></p>
+      )}
     </Section>
   )
 }

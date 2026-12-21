@@ -60,7 +60,7 @@ export type Rating = { score: number; url: string | null } | null | false
 export type Review = { id: string; author: string; text: string; source: 'Google' | 'TripAdvisor' | 'TheFork' }
 
 /**
- * Solo puntuaciones y reseñas reales, con la fecha en que se miraron (AAAA-MM-DD).
+ * Solo puntuaciones y reseñas reales. `checkedOn`: cuándo se miraron (no se muestra).
  * Los apellidos van abreviados; en las largas hay extractos y las erratas están corregidas.
  */
 export const reviews: {

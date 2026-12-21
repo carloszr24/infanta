@@ -24,7 +24,6 @@ export const texts = {
     all: 'Ver todas las reseñas en Google',
     on: 'en',
     stars: 'de 5 estrellas',
-    source: 'Reseñas publicadas en Google, consultadas el',
   },
   menu: {
     title: 'Nuestra carta',
