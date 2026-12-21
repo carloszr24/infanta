@@ -32,39 +32,31 @@ export function slotsFor(hours: HoursBlock[], date: string, now: Date): string[]
 }
 
 export type Booking = {
-  restaurant: string; name: string; phone: string; date: string; time: string; people: number; comments: string
+  name: string; phone: string; date: string; time: string; people: number; comments: string
 }
 
-/** Servicio que reenvía la solicitud al correo del restaurante (la web no tiene servidor). */
-export const BOOKING_ENDPOINT = 'https://api.web3forms.com/submit'
+const ENDPOINT = '/api/reservar' // función de Vercel: api/reservar.ts
 
-/** Lo que llega en el correo: el asunto y un campo por dato. */
-export function bookingFields({ restaurant, name, phone, date, time, people, comments }: Booking) {
-  const [year, month, day] = date.split('-').map(Number)
-  const long = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
-  const when = long.format(new Date(year, month - 1, day))
-  return {
-    subject: `Reserva web en ${restaurant}: ${when}, ${time}, ${people} pers.`,
-    Nombre: name,
-    'Teléfono': phone,
-    'Día': when,
-    Hora: time,
-    Personas: people,
-    Comentarios: comments || '—',
+/** false solo si el servidor dice que faltan las claves de Resend. */
+export async function bookingReady(): Promise<boolean> {
+  try {
+    const result = await (await fetch(ENDPOINT)).json()
+    return result.ready !== false
+  } catch {
+    return true // si no se puede comprobar, el envío dirá si falla
   }
 }
 
-/** true solo si el servicio confirma que ha enviado el correo. */
-export async function sendBooking(key: string, booking: Booking, botcheck: boolean): Promise<boolean> {
+/** true solo si el servidor confirma que ha enviado el correo. */
+export async function sendBooking(booking: Booking, botcheck: boolean): Promise<boolean> {
   try {
-    const response = await fetch(BOOKING_ENDPOINT, {
+    const response = await fetch(ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: key, botcheck, ...bookingFields(booking) }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...booking, botcheck }),
       signal: AbortSignal.timeout(15_000),
     })
-    const result = await response.json()
-    return response.ok && result.success === true
+    return response.ok && (await response.json()).success === true
   } catch {
     return false
   }

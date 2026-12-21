@@ -16,6 +16,17 @@ createServer(async (req, res) => {
   for (const rule of config.headers ?? []) {
     if (new RegExp(`^${rule.source}$`).test(pathname)) for (const h of rule.headers) res.setHeader(h.key, h.value)
   }
+  if (pathname === '/api/reservar') {
+    const handler = (await import('../api/reservar.ts'))[req.method]
+    if (!handler) return res.writeHead(405).end()
+    const chunks = []
+    for await (const chunk of req) chunks.push(chunk)
+    const response = await handler(new Request(`http://localhost${pathname}`, {
+      method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined,
+    }))
+    res.writeHead(response.status, Object.fromEntries(response.headers))
+    return res.end(Buffer.from(await response.arrayBuffer()))
+  }
   let file = config.rewrites?.find((r) => r.source === pathname)?.destination ?? (pathname === '/' ? '/index.html' : pathname)
   let status = 200
   let body

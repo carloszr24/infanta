@@ -34,23 +34,33 @@ El material original (logo, carta, fotos) va en `material/`, que no se sube a gi
 
 En espera, ocultos con `false`: pedir a domicilio, eventos, puntuaciones de Google/TripAdvisor/TheFork y distintivo de TripAdvisor.
 
-## Antes de publicar
+## Antes de darla por terminada
+
+Publicada en https://infanta.vercel.app: **cada subida a `main` se despliega sola**. Mientras `site.origin` esté vacío,
+las páginas llevan `noindex` para que Google no muestre el borrador.
 
 - [ ] `npm run build` sin datos pendientes.
 - [ ] El restaurante confirma que es sin lactosa y da los alérgenos de cada plato.
 - [ ] Dominio principal en `site.origin` y, en `vercel.json`, redirección 308 del resto (con/sin www y `*.vercel.app`).
-- [ ] Clave de Web3Forms puesta y reserva de prueba recibida en el correo (mirar también spam).
-- [ ] En Web3Forms: reducir la conservación de envíos (por defecto 3 años; mínimo 7 días) y firmar su acuerdo de encargado del tratamiento.
+- [ ] Variables de Resend puestas en Vercel y reserva de prueba recibida (mirar también spam).
 - [ ] Iconos de alérgenos definitivos cuando haya alérgenos por plato (ahora son números).
-- [ ] Textos legales revisados. El mapa y el motor de reservas pueden crear cookies de terceros en `/reservar` sin pasar por el aviso: confirmarlo con quien revise.
+- [ ] Textos legales revisados. El mapa puede crear cookies de terceros en `/reservar` sin pasar por el aviso: confirmarlo con quien revise.
 - [ ] Todo guardado en git; desplegar solo lo guardado y con confirmación.
 - [ ] En la web publicada: formulario de reserva, mapa, analítica y 404 funcionan, y la consola no muestra bloqueos de CSP.
 
 ## Reservas
 
-Formulario propio en `/reservar`, sin servidor: lo reenvía por correo [Web3Forms](https://docs.web3forms.com/).
-Para activarlo, el restaurante pide una clave en web3forms.com con el email donde quiere recibir las reservas y se pega en
-`site.bookingFormKey`. La clave es pública por diseño.
+Formulario en `/reservar` → función `api/reservar.ts` → correo con [Resend](https://resend.com/docs).
+En Vercel (Settings → Environment Variables), y después volver a desplegar:
+
+| Variable | Valor |
+|---|---|
+| `RESEND_API_KEY` | Clave de Resend. Secreta: nunca en el código ni en git |
+| `RESERVAS_EMAIL` | Correo donde llegan las reservas |
+| `RESERVAS_FROM` | Opcional: remitente de un dominio verificado en Resend |
+
+Sin dominio verificado, Resend solo entrega al correo de la propia cuenta: hay que crearla con el correo del restaurante.
+Plan gratuito: 100 correos al día y 3.000 al mes. En local, copiar `.env.example` a `.env.local`.
 
 Las horas salen de `site.hours` (cada media hora, hasta 30 minutos antes del cierre). Los festivos no se calculan.
 

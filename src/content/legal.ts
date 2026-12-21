@@ -20,9 +20,9 @@ export const legalTexts: Record<LegalDoc, Text> = {
     title: 'Política de privacidad',
     sections: [
       ['Responsable', '{companyName}, NIF {taxId}, {companyAddress}. Contacto: {email}.'],
-      ['Qué datos y para qué', 'Los que nos facilites al escribir o llamar, y los del formulario de reserva (nombre, teléfono, día, hora, número de personas y comentarios), para responderte y gestionar la reserva. La web no guarda esos datos: el formulario los envía al correo del restaurante a través del servicio Web3Forms. Si incluyes datos de salud, como alergias, solo se usan para atender tu visita. Con tu permiso, datos de navegación para medir las visitas.'],
+      ['Qué datos y para qué', 'Los que nos facilites al escribir o llamar, y los del formulario de reserva (nombre, teléfono, día, hora, número de personas y comentarios), para responderte y gestionar la reserva. La web no guarda esos datos: el formulario los envía al correo del restaurante a través del servicio Resend. Si incluyes datos de salud, como alergias, solo se usan para atender tu visita. Con tu permiso, datos de navegación para medir las visitas.'],
       ['Base jurídica', 'La atención de tu solicitud y la gestión de la reserva; para la analítica, tu consentimiento.'],
-      ['Destinatarios', 'Web3Forms (Web3Creative, India, con servidores en Estados Unidos, fuera del Espacio Económico Europeo), que reenvía el formulario de reserva y conserva una copia por un tiempo limitado; WhatsApp (Meta), si nos escribes por ese canal; los proveedores de alojamiento web y analítica que prestan el servicio, y las administraciones cuando lo exija la ley.'],
+      ['Destinatarios', 'Resend (Estados Unidos, fuera del Espacio Económico Europeo), que envía el correo de la reserva y conserva un registro durante 30 días; WhatsApp (Meta), si nos escribes por ese canal; los proveedores de alojamiento web y analítica que prestan el servicio, y las administraciones cuando lo exija la ley.'],
       ['Conservación', 'Durante el tiempo necesario para atender la solicitud y los plazos legales aplicables.'],
       ['Tus derechos', 'Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {email}, y reclamar ante la Agencia Española de Protección de Datos.'],
     ],

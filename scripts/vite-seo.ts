@@ -1,7 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import type { Plugin } from 'vite'
-import { BOOKING_ENDPOINT } from '../src/lib/booking.ts'
 import { drinks } from '../src/content/drinks.ts'
 import { dietary, events, heroPhotos, reviews, specialties, story } from '../src/content/home.ts'
 import { menu } from '../src/content/menu.ts'
@@ -73,7 +72,7 @@ function head(page: RouteKey) {
   ].join('\n    ')
 }
 
-/** Comprueba que vercel.json no se quede atrás respecto a las rutas y al envío de reservas. */
+/** Comprueba que vercel.json no se quede atrás respecto a las rutas. */
 function checkVercel(root: string) {
   const config = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'))
   for (const path of Object.values(ROUTES)) {
@@ -82,10 +81,6 @@ function checkVercel(root: string) {
       (r: { source: string; destination: string }) => r.source === path && r.destination === `/${fileFor(path)}`,
     )
     if (!ok) throw new Error(`vercel.json: falta la reescritura de ${path} a /${fileFor(path)}`)
-  }
-  const service = new URL(BOOKING_ENDPOINT).origin
-  if (!JSON.stringify(config.headers).match(new RegExp(`connect-src [^;"]*${service}[ ;"]`))) {
-    throw new Error(`vercel.json: añade ${service} a connect-src o las reservas no se enviarán`)
   }
 }
 

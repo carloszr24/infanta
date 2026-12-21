@@ -22,8 +22,6 @@ export type Site = {
   hoursNote: string | null
   /** Rango de precio para Google: €, €€, €€€ */
   priceRange: string | null
-  /** Clave de Web3Forms ligada al email que recibe las reservas. Es pública, no es un secreto. */
-  bookingFormKey: string | null
   delivery: { name: string; url: string } | null | false
   tripadvisor: { url: string } | null | false
   social: { name: string; url: string }[] | null
@@ -52,7 +50,6 @@ export const site: Site = {
   ],
   hoursNote: 'Los festivos, consultar horarios',
   priceRange: null,
-  bookingFormKey: null,
   delivery: false, // en espera. Al activarlo, mencionar el reparto en legal.ts
   tripadvisor: false, // en espera
   social: null,

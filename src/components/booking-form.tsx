@@ -1,35 +1,38 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { Pending } from '@/components/pending'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/content/routes'
 import { site } from '@/content/site'
 import { texts as t } from '@/content/texts'
-import { isoDate, sendBooking, slotsFor } from '@/lib/booking'
+import { bookingReady, isoDate, sendBooking, slotsFor } from '@/lib/booking'
 import { displayPhone, telHref } from '@/lib/contact'
 
 const FIELD = 'h-11 w-full min-w-0 rounded-md border border-gold/60 bg-background px-3 text-base disabled:opacity-60'
 const LABEL = 'mb-1 block text-sm font-semibold text-primary'
 
-/* Sin servidor propio: la solicitud va por correo a través de BOOKING_ENDPOINT. */
+/* La solicitud la envía por correo la función api/reservar.ts. */
 export function BookingForm() {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const slots = date && site.hours ? slotsFor(site.hours, date, new Date()) : []
   const sending = useRef(false) // evita reservas duplicadas antes de que se desactive el botón
+  const [ready, setReady] = useState(true)
+
+  useEffect(() => {
+    bookingReady().then(setReady)
+  }, [])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!site.bookingFormKey || sending.current) return
+    if (!ready || sending.current) return
     sending.current = true
     const data = new FormData(event.currentTarget)
     const text = (key: string) => String(data.get(key) ?? '').trim()
     setStatus('sending')
     const sent = await sendBooking(
-      site.bookingFormKey,
       {
-        restaurant: site.name,
         name: text('name'),
         phone: text('phone'),
         date,
@@ -80,7 +83,7 @@ export function BookingForm() {
           <textarea name="comments" rows={3} maxLength={300} placeholder={t.booking.commentsPlaceholder} className={`${FIELD} h-auto py-2`} />
         </label>
 
-        <Button type="submit" size="lg" className="col-span-2 h-12 text-base" disabled={!site.bookingFormKey || status === 'sending'}>
+        <Button type="submit" size="lg" className="col-span-2 h-12 text-base" disabled={!ready || status === 'sending'}>
           {status === 'sending' ? t.booking.sending : t.booking.send}
         </Button>
 
@@ -89,8 +92,8 @@ export function BookingForm() {
           {t.booking.notice}{' '}
           <Link to={ROUTES.privacidad} className="underline">{t.footer.privacy}</Link>
         </p>
-        {!site.bookingFormKey && (
-          <p className="col-span-2 text-center"><Pending>email del restaurante y su clave de Web3Forms</Pending></p>
+        {!ready && (
+          <p className="col-span-2 text-center"><Pending>claves de Resend y correo del restaurante</Pending></p>
         )}
       </form>
       )}
