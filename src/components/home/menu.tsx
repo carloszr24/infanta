@@ -78,8 +78,8 @@ function Food() {
 
   return (
     <>
-      <Tabs ref={tabs} value={category} onValueChange={change} className="lg:!block lg:columns-2 lg:gap-6">
-        <TabsList className="sticky top-0 z-30 -mx-4 mb-2 !flex !h-auto !w-auto !justify-start gap-2 overflow-x-auto rounded-none bg-background/95 px-4 py-3 backdrop-blur [scrollbar-width:none] md:!justify-center lg:!hidden">
+      <Tabs ref={tabs} value={category} onValueChange={change} className="lg:scroll-mt-16">
+        <TabsList className="sticky top-0 z-30 -mx-4 mb-2 !flex !h-auto !w-auto !justify-start gap-2 overflow-x-auto rounded-none bg-background/95 px-4 py-3 backdrop-blur [scrollbar-width:none] md:!justify-center lg:top-16">
           {CATEGORIES.map((c) => (
             <TabsTrigger key={c} value={c} className="h-11 flex-none rounded-full border border-gold/60 px-5 text-xs font-bold tracking-wider uppercase data-[state=active]:!border-primary data-[state=active]:!bg-primary data-[state=active]:!text-primary-foreground">
               {t.menu.categories[c]}
@@ -88,7 +88,7 @@ function Food() {
         </TabsList>
         {/* forceMount: toda la carta está en la página para los buscadores */}
         {CATEGORIES.map((c) => (
-          <TabsContent key={c} value={c} forceMount className={`${FRAME} data-[state=inactive]:hidden lg:mb-6 lg:break-inside-avoid lg:data-[state=inactive]:block`}>
+          <TabsContent key={c} value={c} forceMount className={`${FRAME} data-[state=inactive]:hidden`}>
             <PriceTable category={c} />
           </TabsContent>
         ))}
@@ -138,7 +138,7 @@ export function Menu() {
   const [view, setView] = useState<'food' | 'drinks'>('food')
   return (
     <Section id="menu" title={t.menu.title}>
-      <div className="mx-auto max-w-3xl lg:max-w-none">
+      <div className="mx-auto max-w-3xl">
         {drinks !== false && (
           <div className="mb-4 flex justify-center gap-3">
             {(['food', 'drinks'] as const).map((key) => (
