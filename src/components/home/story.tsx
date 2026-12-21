@@ -13,7 +13,7 @@ export function Story() {
     )
   }
   return (
-    <section className="mx-auto grid w-full max-w-5xl items-center gap-7 px-4 py-11 md:grid-cols-2 md:gap-10 md:py-20">
+    <section className="mx-auto grid w-full max-w-5xl items-center gap-7 px-4 py-11 md:grid-cols-2 md:gap-10 md:py-20 lg:max-w-6xl lg:gap-16 lg:py-16">
       <div className="text-center md:text-left">
         <h2 className="mb-4 text-2xl text-balance uppercase md:text-4xl">
           <span className="block">{story.titleLine1}</span>{' '}

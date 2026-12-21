@@ -6,7 +6,7 @@ const photo = (name: string) => new URL(`../assets/fotos/${name}.webp`, import.m
 
 /** Salón y platos, alternados. */
 export const heroPhotos: string[] = [
-  'comedor', 'hero-croquetas', 'hero-carne', 'salon', 'hero-langostinos', 'hero-rulo',
+  'comedor', 'hero-croquetas', 'salon',
 ].map((name) => photo(name))
 
 /** Cada especialidad es un plato de la carta (menu.ts): de ahí salen nombre y precio. */

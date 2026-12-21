@@ -61,23 +61,24 @@ export function BookingForm() {
   }
 
   return (
-    <div className="mx-auto mb-10 max-w-xl px-4">
+    <div className="mx-auto mb-10 max-w-xl px-4 lg:max-w-5xl">
       {status === 'sent' ? (
         <p role="status" className="rounded-2xl border-2 border-gold/70 bg-card p-8 text-center text-xl font-bold text-primary">{t.booking.sent}</p>
       ) : (
-      <form onSubmit={submit} className="grid gap-5 rounded-2xl border-2 border-gold/70 bg-card p-4 md:p-8">
+      <form onSubmit={submit} className="grid gap-5 rounded-2xl border-2 border-gold/70 bg-card p-4 md:p-8 lg:grid-cols-2 lg:gap-x-10">
         <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
+        <div className="grid min-w-0 content-start gap-5">
         <fieldset className="min-w-0">
           <legend className={LABEL}>{t.booking.date}</legend>
-          <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none]">
+          <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] lg:grid lg:grid-cols-7 lg:overflow-visible">
             {nextDays().map((day) => (
               <button
                 key={day.value}
                 type="button"
                 aria-pressed={date === day.value}
                 onClick={() => setDate(day.value)}
-                className="flex h-16 w-[4.5rem] shrink-0 snap-start flex-col items-center justify-center rounded-xl border border-gold/60 bg-background aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                className="flex h-16 w-[4.5rem] shrink-0 lg:w-auto snap-start flex-col items-center justify-center rounded-xl border border-gold/60 bg-background aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
               >
                 <span className="text-[11px] font-semibold uppercase">{day.label}</span>
                 <span className="text-xl font-extrabold">{day.number}</span>
@@ -110,6 +111,9 @@ export function BookingForm() {
           </div>
         </div>
 
+        </div>
+
+        <div className="grid min-w-0 content-start gap-5">
         <label>
           <span className={LABEL}>{t.booking.name}</span>
           <input name="name" required maxLength={60} pattern=".*\S.*" autoComplete="name" className={FIELD} />
@@ -135,6 +139,7 @@ export function BookingForm() {
         {!ready && (
           <p className="text-center"><Pending>claves de Resend y correo del restaurante</Pending></p>
         )}
+        </div>
       </form>
       )}
 

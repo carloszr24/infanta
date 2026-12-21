@@ -34,7 +34,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
-      <div aria-hidden="true" className="h-20 bg-primary md:hidden" />
+      <div aria-hidden="true" className="h-20 bg-primary lg:hidden" />
       <StickyCta />
     </>
   )

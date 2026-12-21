@@ -24,7 +24,7 @@ export function Reviews() {
   if (!reviews.items.length) return null
 
   return (
-    <Section title={t.reviews.title}>
+    <Section title={t.reviews.title} bleed>
       <ul className="mb-7 flex flex-wrap justify-center gap-8">
         {SOURCES.map(({ key, name, max }) => {
           const rating = reviews.ratings[key]
@@ -45,7 +45,7 @@ export function Reviews() {
 
       <ContinuousCarousel label={t.reviews.title} speed={0.5} pauseOnHover>
         {reviews.items.map((review) => (
-          <CarouselItem key={review.id} className="basis-[82%] sm:basis-1/2 lg:basis-1/3">
+          <CarouselItem key={review.id} className="basis-[82%] sm:basis-1/2 lg:basis-1/4 2xl:basis-1/5">
             <figure className="flex h-full flex-col gap-3 rounded-2xl border bg-card p-5 select-none">
               <Stars className="size-4" />
               <blockquote className="grow text-sm leading-relaxed">“{review.text}”</blockquote>

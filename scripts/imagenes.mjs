@@ -56,9 +56,6 @@ const PHOTOS = {
   'arroz-leche': ['arroz-con-leche-casero-sin-gluten', 640, 640],
   // Platos a mayor tamaño para la cabecera
   'hero-croquetas': ['croquetas-caseras-sin-gluten', 900, 900],
-  'hero-carne': ['carne-con-tomate-sin-gluten', 900, 900],
-  'hero-langostinos': ['pincho-de-langostinos-sin-gluten', 720, 720],
-  'hero-rulo': ['rulo-de-salmon-tapa-sin-gluten', 720, 720],
 }
 for (const [name, [source, width, height]] of Object.entries(PHOTOS)) {
   await sharp(`material/web-actual/${source}.jpg`)

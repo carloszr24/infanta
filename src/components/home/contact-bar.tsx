@@ -11,7 +11,7 @@ export function ContactBar() {
     <header className="border-b-2 border-gold bg-primary text-sm text-primary-foreground">
       <HolidayNotice className="bg-accent px-4 py-2 text-center text-xs text-primary md:text-sm" />
       {/* Escritorio: dirección, teléfono y email */}
-      <div className="mx-auto hidden max-w-5xl items-center justify-between gap-4 px-4 py-2.5 md:flex">
+      <div className="mx-auto hidden max-w-6xl items-center justify-between gap-4 px-4 py-2.5 md:flex">
         {href && (
           <a href={href} target="_blank" rel="noopener" className="flex items-center gap-2">
             <MapPin className="size-4 text-gold" aria-hidden />{addressText()}

@@ -6,7 +6,7 @@ import { texts as t } from '@/content/texts'
 
 export function Gallery() {
   return (
-    <Section title={t.gallery.title}>
+    <Section title={t.gallery.title} bleed>
       <ContinuousCarousel label={t.gallery.title} speed={0.7}>
         {gallery.map(({ src, alt }) => (
           <CarouselItem key={src} className="basis-[72%] sm:basis-2/5 lg:basis-1/4">
