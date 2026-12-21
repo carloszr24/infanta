@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Colores tomados del material del restaurante: azul marino del cartel de horarios,
-   dorado y crema del logo. Letra: Montserrat (como la carta) y EB Garamond en los títulos. */
+   dorado y crema del logo. Una sola letra en toda la web: Montserrat, la de la carta. */
 :root {
   color-scheme: light;
   --background: #fcf7ea;
@@ -33,7 +33,6 @@
 
 @theme inline {
   --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'EB Garamond Variable', Georgia, serif;
   --color-gold: var(--gold);
   --color-gold-ink: var(--gold-ink);
   --color-background: var(--background);
@@ -63,7 +62,7 @@
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
   body { @apply bg-background font-sans text-foreground antialiased; }
-  h1, h2 { @apply font-serif text-primary; }
+  h1, h2 { @apply font-extrabold tracking-tight text-primary; }
   button:not(:disabled) { cursor: pointer; }
 }
 

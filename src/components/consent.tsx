@@ -1,7 +1,6 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { Pending } from '@/components/pending'
 import { ROUTES } from '@/content/routes'
 import { site } from '@/content/site'
 import { texts as t } from '@/content/texts'
@@ -24,7 +23,7 @@ const Context = createContext<{ openSettings: (() => void) | null }>({ openSetti
 export const useConsent = () => use(Context)
 
 export function ConsentProvider({ children }: { children: ReactNode }) {
-  const enabled = site.ga4Id !== false
+  const enabled = Boolean(site.ga4Id) // sin ID no se mide nada: no hay banner
   const [choice, setChoice] = useState<Choice | null>(readChoice)
   const [open, setOpen] = useState(() => readChoice() === null)
 
@@ -58,7 +57,6 @@ function Banner({ decide }: { decide: (choice: Choice) => void }) {
         {t.consent.text}{' '}
         <Link to={ROUTES.cookies} className="underline">{t.consent.more}</Link>
       </p>
-      {!site.ga4Id && <p className="mt-2"><Pending>ID de Google Analytics 4</Pending></p>}
       {/* Los dos botones con el mismo estilo y tamaño: rechazar es tan fácil como aceptar */}
       <div className="mt-3 grid grid-cols-2 gap-2">
         <Button onClick={() => decide('rejected')}>{t.consent.reject}</Button>

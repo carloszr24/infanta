@@ -13,7 +13,8 @@ export default function Reservar() {
       <Seo page="reservar" />
       <PageHeader />
       <main>
-        <h1 className="py-8 text-center text-4xl font-semibold">{t.booking.title}</h1>
+        <h1 className="pt-5 pb-1 text-center text-3xl uppercase">{t.booking.title}</h1>
+        <p className="mb-5 px-4 text-center text-sm text-muted-foreground">{t.booking.intro}</p>
         <BookingForm />
         {query ? (
           <iframe

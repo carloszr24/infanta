@@ -6,6 +6,7 @@
 
 export type Day = 'Mo' | 'Tu' | 'We' | 'Th' | 'Fr' | 'Sa' | 'Su'
 export type HoursBlock = { days: Day[]; ranges: [opens: string, closes: string][] }
+export type SpecialDay = { date: string; opens: string; closes: string }
 export type Address = { venue?: string; street: string; postalCode: string; city: string; region: string }
 
 export type Site = {
@@ -20,6 +21,8 @@ export type Site = {
   /** Los días que no aparecen en ningún bloque se muestran como cerrados. */
   hours: HoursBlock[] | null
   hoursNote: string | null
+  /** Fechas (AAAA-MM-DD) con horario distinto. El aviso desaparece solo cuando pasan. false = ninguna. */
+  specialHours: { title: string; days: SpecialDay[] } | false
   /** Rango de precio para Google: €, €€, €€€ */
   priceRange: string | null
   delivery: { name: string; url: string } | null | false
@@ -49,6 +52,15 @@ export const site: Site = {
     { days: ['Sa', 'Su'], ranges: [['08:00', '00:00']] },
   ],
   hoursNote: 'Los festivos, consultar horarios',
+  specialHours: {
+    title: 'Horario especial de Navidad',
+    days: [
+      { date: '2026-12-24', opens: '08:00', closes: '18:00' },
+      { date: '2026-12-25', opens: '09:00', closes: '00:00' },
+      { date: '2026-12-31', opens: '08:00', closes: '18:00' },
+      { date: '2027-01-01', opens: '09:00', closes: '00:00' },
+    ],
+  },
   priceRange: null,
   delivery: false, // en espera. Al activarlo, mencionar el reparto en legal.ts
   tripadvisor: false, // en espera

@@ -3,7 +3,6 @@ import { join, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 import { drinks } from '../src/content/drinks.ts'
 import { dietary, events, heroPhotos, reviews, specialties, story } from '../src/content/home.ts'
-import { menu } from '../src/content/menu.ts'
 import { ROUTES, type RouteKey } from '../src/content/routes.ts'
 import { PLACEHOLDER_ORIGIN, site, type Day } from '../src/content/site.ts'
 import { texts } from '../src/content/texts.ts'
@@ -47,6 +46,11 @@ function restaurantJsonLd() {
         closes,
       })),
     ),
+    specialOpeningHoursSpecification: site.specialHours
+      ? site.specialHours.days.map(({ date, opens, closes }) => ({
+          '@type': 'OpeningHoursSpecification', validFrom: date, validThrough: date, opens, closes,
+        }))
+      : undefined,
   }
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 }
@@ -134,7 +138,6 @@ export function seoStatic(): Plugin {
         {
           site,
           home: { heroPhotos, specialties, story, dietary, events, reviews },
-          carta: { alergenosPorPlato: Object.values(menu).some((c) => c.dishes.some((d) => d.allergens === null)) ? null : true },
           bebidas: drinks,
         },
         'datos',
@@ -142,7 +145,7 @@ export function seoStatic(): Plugin {
       if (missing.length) {
         console.warn(`\n⚠ ${missing.length} datos pendientes: NO publicar todavía.`)
         console.warn(missing.filter((m) => m.startsWith('datos.site')).map((m) => `  ${m}`).join('\n'))
-        console.warn('  …además de portada, alérgenos y bebidas.\n')
+        console.warn('  …además de datos de la portada.\n')
       }
     },
   }

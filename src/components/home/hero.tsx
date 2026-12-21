@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Logo } from '@/components/logo'
-import { Pending, PhotoPlaceholder } from '@/components/pending'
+import { Pending } from '@/components/pending'
 import { Button } from '@/components/ui/button'
 import { heroPhotos } from '@/content/home'
 import { ROUTES } from '@/content/routes'
@@ -9,47 +9,51 @@ import { site } from '@/content/site'
 import { texts as t } from '@/content/texts'
 
 export function Hero() {
-  const [photo, setPhoto] = useState(0)
+  const [step, setStep] = useState(0)
+  const photo = step % heroPhotos.length
 
   useEffect(() => {
-    const timer = setInterval(() => setPhoto((n) => (n + 1) % heroPhotos.length), 5000)
+    const timer = setInterval(() => setStep((n) => n + 1), 4000)
     return () => clearInterval(timer)
   }, [])
 
   return (
-    <div className="relative flex min-h-[85svh] flex-col items-center justify-between gap-8 px-4 py-8">
+    <div className="relative flex min-h-[86svh] flex-col justify-end overflow-hidden bg-primary">
       {heroPhotos.map((src, i) => (
         <div
-          key={i}
+          key={src}
           aria-hidden="true"
-          className={`absolute inset-0 -z-10 transition-opacity duration-1000 ${photo === i ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 transition-opacity duration-1000 ${photo === i ? 'opacity-100' : 'opacity-0'}`}
         >
-          {src ? (
-            <img src={src} alt="" className="size-full object-cover" fetchPriority={i === 0 ? 'high' : 'low'} />
-          ) : (
-            <PhotoPlaceholder label={`foto ${i + 1} de la cabecera`} className={`size-full items-end pb-2 ${i ? 'brightness-95' : ''}`} />
-          )}
+          {/* Cada foto se descarga justo antes de que le toque */}
+          {i <= step + 1 && <img src={src} alt="" className="size-full object-cover" fetchPriority={i === 0 ? 'high' : 'low'} />}
         </div>
       ))}
+      {/* Velo abajo para que se lea el texto sin apagar los platos */}
+      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-primary from-5% via-primary/55 via-45% to-transparent" />
 
-      <div aria-hidden="true" />
-
-      <h1 className="text-center"><Logo className="mx-auto h-auto w-72 drop-shadow-xl md:w-96" /></h1>
-
-      <nav className="flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-        <Button asChild size="lg" className="h-12 px-10 text-base"><Link to={ROUTES.reservar}>{t.hero.reserve}</Link></Button>
-        <Button asChild size="lg" variant="outline" className="h-12 border-2 border-gold bg-card px-10 text-base text-primary"><a href="#menu">{t.hero.menu}</a></Button>
-        {site.delivery !== false &&
-          (site.delivery ? (
-            <Button asChild size="lg" variant="outline">
-              <a href={site.delivery.url} target="_blank" rel="noopener">{t.hero.delivery}</a>
-            </Button>
-          ) : (
-            <Button size="lg" variant="outline" disabled className="disabled:opacity-100">
-              {t.hero.delivery} <Pending>enlace</Pending>
-            </Button>
-          ))}
-      </nav>
+      <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-4 px-5 pt-6 pb-8 text-center text-primary-foreground md:pb-14">
+        <h1><Logo className="h-auto w-36 drop-shadow-xl md:w-48" /></h1>
+        <p className="text-sm font-bold tracking-wider text-balance uppercase md:text-base">{t.hero.eyebrow}</p>
+        <div className="flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+          <Button asChild size="lg" className="h-14 bg-gold px-14 text-lg font-extrabold tracking-widest text-primary uppercase shadow-xl hover:bg-gold/90">
+            <Link to={ROUTES.reservar}>{t.hero.reserve}</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="h-14 border-2 border-primary-foreground/70 bg-primary/30 px-10 text-base font-bold text-primary-foreground backdrop-blur-sm hover:bg-primary-foreground/10 hover:text-primary-foreground">
+            <a href="#menu">{t.hero.menu}</a>
+          </Button>
+          {site.delivery !== false &&
+            (site.delivery ? (
+              <Button asChild size="lg" variant="outline" className="h-14">
+                <a href={site.delivery.url} target="_blank" rel="noopener">{t.hero.delivery}</a>
+              </Button>
+            ) : (
+              <Button size="lg" variant="outline" disabled className="h-14 disabled:opacity-100">
+                {t.hero.delivery} <Pending>enlace</Pending>
+              </Button>
+            ))}
+        </div>
+      </div>
     </div>
   )
 }

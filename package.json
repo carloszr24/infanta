@@ -9,11 +9,10 @@
     "preview": "node --experimental-strip-types --env-file-if-exists=.env.local scripts/preview-vercel.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/eb-garamond": "^5.3.1",
     "@fontsource-variable/montserrat": "^5.3.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-auto-scroll": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.94.0",
     "radix-ui": "^1.9.1",

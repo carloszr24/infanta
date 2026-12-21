@@ -13,6 +13,8 @@ export function Reviews() {
   const items: (Review | null)[] = reviews.items.length ? reviews.items : [null, null, null, null]
 
   const rated = SOURCES.filter(({ key }) => reviews.ratings[key] !== false)
+  // Sin reseñas ni puntuaciones todavía, la sección no se enseña
+  if (!reviews.items.length && !rated.length) return null
 
   return (
     <Section title={t.reviews.title}>

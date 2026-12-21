@@ -26,35 +26,33 @@ export function Footer() {
           ))}
 
         <div className="w-full">
-          <h2 className="mb-3 text-3xl font-semibold !text-primary-foreground">{t.footer.hours}</h2>
+          <h2 className="mb-3 text-2xl !text-primary-foreground uppercase">{t.footer.hours}</h2>
           <Ornament className="mb-4" />
           <Hours />
         </div>
 
         {site.phone && (
           <p>
-            <span className="block font-serif text-lg italic">{t.footer.bookingPhone}</span>
-            <a href={telHref(site.phone)} className="font-serif text-4xl font-semibold">{displayPhone(site.phone)}</a>
+            <span className="block italic">{t.footer.bookingPhone}</span>
+            <a href={telHref(site.phone)} className="text-3xl font-extrabold">{displayPhone(site.phone)}</a>
           </p>
         )}
 
-        <Button asChild size="lg" variant="secondary" className="px-10"><Link to={ROUTES.reservar}>{t.hero.reserve}</Link></Button>
+        <Button asChild size="lg" variant="secondary" className="px-12 font-extrabold tracking-widest uppercase"><Link to={ROUTES.reservar}>{t.hero.reserve}</Link></Button>
 
         <address className="space-y-1 not-italic">
-          <p>{href ? <a href={href} target="_blank" rel="noopener">{addressText()}</a> : <Pending>dirección</Pending>}</p>
+          {href && <p><a href={href} target="_blank" rel="noopener">{addressText()}</a></p>}
           {site.address?.venue && <p>{t.footer.venue} {site.address.venue}</p>}
-          <p>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Pending>email</Pending>}</p>
+          {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
         </address>
 
-        <ul aria-label={t.footer.social} className="flex gap-4">
-          {site.social ? (
-            site.social.map((s) => (
+        {site.social && (
+          <ul aria-label={t.footer.social} className="flex gap-4">
+            {site.social.map((s) => (
               <li key={s.url}><a href={s.url} target="_blank" rel="noopener" className="underline">{s.name}</a></li>
-            ))
-          ) : (
-            <li><Pending>redes sociales</Pending></li>
-          )}
-        </ul>
+            ))}
+          </ul>
+        )}
 
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-primary-foreground/80">
           <li><Link to={ROUTES.avisoLegal}>{t.footer.notice}</Link></li>

@@ -48,6 +48,17 @@ las páginas llevan `noindex` para que Google no muestre el borrador.
 - [ ] Todo guardado en git; desplegar solo lo guardado y con confirmación.
 - [ ] En la web publicada: formulario de reserva, mapa, analítica y 404 funcionan, y la consola no muestra bloqueos de CSP.
 
+## Fotos y horarios especiales
+
+Las fotos salen de la web anterior del restaurante (restauranteinfanta.com), guardadas en `material/web-actual/`.
+`node scripts/imagenes.mjs` genera las de `src/assets/fotos`. Para cambiar una, sustituir el original y volver a ejecutarlo.
+
+En espera y ocultos: la carta de bebidas (`drinks = false`) y los alérgenos (la leyenda aparece sola cuando los platos los
+tengan en `menu.ts`). En la portada no se enseñan huecos de datos que faltan (email, WhatsApp, redes, reseñas).
+
+Los días con horario distinto (Navidad) están en `site.specialHours`: afectan a las horas reservables y muestran
+un aviso que desaparece solo cuando pasan las fechas.
+
 ## Reservas
 
 Formulario en `/reservar` → función `api/reservar.ts` → correo con [Resend](https://resend.com/docs).

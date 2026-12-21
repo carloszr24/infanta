@@ -3,5 +3,5 @@ export type DrinkBlock = (typeof DRINK_BLOCKS)[number]
 
 export type Drink = { id: string; name: string; price: number | null }
 
-/* Falta la carta de bebidas. null = no la tenemos todavía. */
-export const drinks: Record<DrinkBlock, Drink[]> | null = null
+/* En espera: false la oculta. Al tener la carta de bebidas, rellenar aquí. */
+export const drinks: Record<DrinkBlock, Drink[]> | false = false

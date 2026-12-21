@@ -1,4 +1,4 @@
-import type { Day, HoursBlock } from '../content/site.ts'
+import type { Day, HoursBlock, SpecialDay } from '../content/site.ts'
 
 const DAYS: Day[] = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] // orden de Date.getDay()
 const STEP = 30
@@ -13,19 +13,22 @@ export const isoDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}
  * Horas que se pueden pedir un día: cada media hora dentro del horario de apertura,
  * la última media hora antes del cierre. Si es hoy, solo las que aún no han pasado.
  */
-export function slotsFor(hours: HoursBlock[], date: string, now: Date): string[] {
+export function slotsFor(hours: HoursBlock[], date: string, now: Date, special: SpecialDay[] = []): string[] {
   const [year, month, day] = date.split('-').map(Number)
   if (!year || date < isoDate(now)) return []
   const weekday = DAYS[new Date(year, month - 1, day).getDay()]
   const after = date === isoDate(now) ? now.getHours() * 60 + now.getMinutes() : -1
 
   const slots: string[] = []
-  for (const block of hours.filter((b) => b.days.includes(weekday))) {
-    for (const [from, to] of block.ranges) {
-      const close = minutes(to) <= minutes(from) ? minutes(to) + 24 * 60 : minutes(to)
-      for (let t = minutes(from); t <= Math.min(close, 24 * 60) - STEP; t += STEP) {
-        if (t > after) slots.push(`${pad(Math.floor(t / 60))}:${pad(t % 60)}`)
-      }
+  const exception = special.find((d) => d.date === date)
+  const ranges: [string, string][] = exception
+    ? [[exception.opens, exception.closes]]
+    : hours.filter((b) => b.days.includes(weekday)).flatMap((b) => b.ranges)
+
+  for (const [from, to] of ranges) {
+    const close = minutes(to) <= minutes(from) ? minutes(to) + 24 * 60 : minutes(to)
+    for (let t = minutes(from); t <= Math.min(close, 24 * 60) - STEP; t += STEP) {
+      if (t > after) slots.push(`${pad(Math.floor(t / 60))}:${pad(t % 60)}`)
     }
   }
   return slots
