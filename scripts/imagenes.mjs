@@ -43,6 +43,8 @@ const PHOTOS = {
   'mesas-altas': ['zona-mesas-altas-restaurante-infanta', 640, 800],
   celosias: ['salon-celosias-restaurante-infanta', 640, 800],
   'mesas-salon': ['mesas-salon-restaurante-infanta-ecija', 640, 800],
+  'galeria-comedor': ['comedor-restaurante-sin-gluten-ecija', 640, 800],
+  'galeria-celebraciones': ['celebraciones-grupos-restaurante-ecija', 640, 800],
   croquetas: ['croquetas-caseras-sin-gluten', 640, 640],
   'carne-tomate': ['carne-con-tomate-sin-gluten', 640, 640],
   'rulo-salmon': ['rulo-de-salmon-tapa-sin-gluten', 640, 640],

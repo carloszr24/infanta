@@ -1,7 +1,6 @@
-import AutoScroll from 'embla-carousel-auto-scroll'
-import { useState } from 'react'
+import { ContinuousCarousel } from '@/components/continuous-carousel'
 import { Section } from '@/components/section'
-import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel'
+import { CarouselItem } from '@/components/ui/carousel'
 import { specialties } from '@/content/home'
 import { CATEGORIES, menu, type Dish } from '@/content/menu'
 import { texts as t } from '@/content/texts'
@@ -12,16 +11,9 @@ const price = ({ prices }: Dish) =>
   prices.tapa ? `${t.menu.sizes.tapa} ${euros(prices.tapa)}` : prices.racion ? euros(prices.racion) : ''
 
 export function Specialties() {
-  const [plugins] = useState(() =>
-    matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? []
-      : [AutoScroll({ speed: 0.9, startDelay: 0, stopOnInteraction: false, stopOnMouseEnter: false, stopOnFocusIn: false })],
-  )
-
   return (
     <Section title={t.specialties.title}>
-      <Carousel opts={{ loop: true, align: 'start' }} plugins={plugins} aria-label={t.specialties.title}>
-        <CarouselContent className="cursor-grab active:cursor-grabbing">
+      <ContinuousCarousel label={t.specialties.title}>
           {specialties.map(({ dishId, image }) => {
             const dish = dishes.find((d) => d.id === dishId)
             if (!dish) return null
@@ -37,8 +29,7 @@ export function Specialties() {
               </CarouselItem>
             )
           })}
-        </CarouselContent>
-      </Carousel>
+      </ContinuousCarousel>
     </Section>
   )
 }

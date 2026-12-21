@@ -33,8 +33,8 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-primary from-5% via-primary/55 via-45% to-transparent" />
 
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-4 px-5 pt-6 pb-8 text-center text-primary-foreground md:pb-14">
-        <h1><Logo className="h-auto w-36 drop-shadow-xl md:w-48" /></h1>
-        <p className="text-sm font-bold tracking-wider text-balance uppercase md:text-base">{t.hero.eyebrow}</p>
+        <Logo className="h-auto w-32 drop-shadow-xl md:w-44" />
+        <h1 className="max-w-3xl text-3xl leading-tight text-balance !text-primary-foreground uppercase md:text-5xl">{t.hero.title}</h1>
         <div className="flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Button asChild size="lg" className="h-14 bg-gold px-14 text-lg font-extrabold tracking-widest text-primary uppercase shadow-xl hover:bg-gold/90">
             <Link to={ROUTES.reservar}>{t.hero.reserve}</Link>

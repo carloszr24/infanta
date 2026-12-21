@@ -32,7 +32,9 @@ Las fotos van en WebP, ajustadas al tamaño en que se ven, dentro de `src/assets
 
 El material original (logo, carta, fotos) va en `material/`, que no se sube a git.
 
-En espera, ocultos con `false`: pedir a domicilio, eventos, puntuaciones de Google/TripAdvisor/TheFork y distintivo de TripAdvisor.
+En espera, ocultos con `false`: pedir a domicilio, eventos, puntuaciones de TripAdvisor/TheFork y distintivo de TripAdvisor.
+
+Las reseñas y la nota de Google están en `home.ts` (`reviews`), copiadas del perfil el 2026-12-21: no se actualizan solas.
 
 ## Antes de darla por terminada
 

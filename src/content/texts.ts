@@ -6,7 +6,7 @@ export const texts = {
     call: 'Llamar',
     whatsappMessage: 'Hola, me gustaría hacer una consulta.',
   },
-  hero: { eyebrow: '100 % sin gluten · Opciones sin lactosa', reserve: 'Reserva', menu: 'Ver carta', delivery: 'Pedir a domicilio' },
+  hero: { title: 'Tu restaurante sin gluten en Écija', reserve: 'Reserva', menu: 'Ver carta', delivery: 'Pedir a domicilio' },
   bar: { call: 'Llamar', menu: 'Carta', directions: 'Cómo llegar' },
   gallery: { title: 'El salón' },
   specialties: { title: 'Nuestras especialidades' },
@@ -22,7 +22,9 @@ export const texts = {
   reviews: {
     title: 'Opiniones',
     all: 'Ver todas las reseñas en Google',
-    checked: 'Puntuaciones consultadas el',
+    on: 'en',
+    stars: 'de 5 estrellas',
+    source: 'Reseñas publicadas en Google, consultadas el',
   },
   menu: {
     title: 'Nuestra carta',
